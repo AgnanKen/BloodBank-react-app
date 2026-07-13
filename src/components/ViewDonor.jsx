@@ -4,8 +4,11 @@ import axios from "axios";
 
 const ViewDonor = () => {
   const [data, changeData] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const fetchData = () => {
+    setLoading(true);
+
     axios
       .get("https://host-demo-app.onrender.com/api/donors")
       .then((response) => {
@@ -13,6 +16,9 @@ const ViewDonor = () => {
       })
       .catch((error) => {
         console.log(error);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -26,6 +32,22 @@ const ViewDonor = () => {
 
       <div className="container mt-4">
         <h2 className="text-center mb-4">View Donor Details</h2>
+
+        {loading && (
+  <div className="loading-container">
+    <div
+      className="spinner-border text-success loading-spinner"
+      role="status"
+    >
+      <span className="visually-hidden">Loading...</span>
+    </div>
+
+    <h4 className="loading-text mt-3">
+      Fetching Donor Details...
+    </h4>
+  </div>
+)}
+
 
         <div className="table-responsive">
           <table className="table table-dark table-hover table-bordered align-middle text-center">

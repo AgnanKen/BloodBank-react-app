@@ -265,3 +265,40 @@ h2{
     font-weight: bold;
     display: inline-block;
 }
+
+/* ===========================
+   Loading Screen
+=========================== */
+
+.loading-container {
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.loading-spinner {
+    width: 70px;
+    height: 70px;
+    border-width: 6px;
+}
+
+.loading-text {
+    color: #22c55e;
+    font-weight: 600;
+    letter-spacing: 1px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.4;
+    }
+}
