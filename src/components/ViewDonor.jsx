@@ -23,39 +23,52 @@ const ViewDonor = () => {
   return (
     <div>
       <NavBar />
-      <center>
-        <h2>View Donor Details</h2>
-      </center>
 
-      <div className="container">
-        <div className="row g-3">
-          {data.map((value, index) => (
-            <div className="col-12 col-sm-6 col-md-4 col-lg-4">
-              <div className="card h-100 shadow border-0 rounded-4">
-                <div className="card-body">
-                  <h4
-                    className="fw-bold text-center mb-3"
-                    style={{ color: "#08b179" }}
-                  >
-                    {value.donor_name}
-                  </h4>
+      <div className="container mt-4">
+        <h2 className="text-center mb-4">View Donor Details</h2>
 
-                  <p className="card-text">
-                    <strong>Age :</strong> {value.age}
-                    <br />
-                    <strong>Gender :</strong> {value.gender}
-                    <br />
-                    <strong>Phone :</strong> {value.phone}
-                    <br />
-                    <strong>City :</strong> {value.city}
-                    <br />
-                    <strong>Blood Group :</strong> {value.blood_group}
-                    <br/>
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className="table-responsive">
+          <table className="table table-dark table-hover table-bordered align-middle text-center">
+            <thead className="table-success">
+              <tr>
+                <th>#</th>
+                <th>Donor Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Blood Group</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Weight (kg)</th>
+                <th>Last Donation</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {data.length > 0 ? (
+                data.map((value, index) => (
+                  <tr key={value.id || index}>
+                    <td>{index + 1}</td>
+                    <td>{value.donor_name}</td>
+                    <td>{value.age}</td>
+                    <td>{value.gender}</td>
+                    <td>
+                      <span className="blood-group">{value.blood_group}</span>
+                    </td>
+                    <td>{value.phone}</td>
+                    <td>{value.email}</td>
+                    <td>{value.city}</td>
+                    <td>{value.weight_kg}</td>
+                    <td>{value.last_donation_date}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="10">No donors found.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
