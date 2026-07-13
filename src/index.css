@@ -174,3 +174,94 @@ h2{
 .card .btn-primary:hover {
     transform: scale(1.05);
 }
+
+/* ===========================
+   Donor Table
+=========================== */
+
+.table-responsive {
+    background: #1f2937;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,.5);
+}
+
+.table {
+    margin-bottom: 0;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
+.table thead {
+    background: #22c55e;
+}
+
+.table thead th {
+    background: #22c55e !important;
+    color: #111827 !important;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid #16a34a;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    background: #1f2937;
+    transition: all 0.3s ease;
+}
+
+.table tbody tr:nth-child(even) {
+    background: #263445;
+}
+
+.table tbody tr:hover {
+    background: #334155 !important;
+    transform: scale(1.01);
+    box-shadow: inset 0 0 0 2px #22c55e;
+}
+
+.table td {
+    color: #e5e7eb;
+    border: 1px solid #374151;
+    vertical-align: middle;
+    padding: 14px;
+}
+
+.table th {
+    padding: 14px;
+}
+
+.table tbody tr td:first-child {
+    font-weight: bold;
+    color: #22c55e;
+}
+
+/* Scrollbar for Responsive Table */
+
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #22c55e;
+    border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #16a34a;
+}
+
+/* Optional Badge Style */
+
+.blood-group {
+    background: #22c55e;
+    color: #111827;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+}
